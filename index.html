@@ -59,6 +59,8 @@
     --ink-faint:  #6f6b74;
     --accent:     #c0392b;
     --accent-dk:  #a5301f;
+    --btn:        #c0392b;
+    --btn-dk:     #a5301f;
     --rule:       #e7e3dc;
     --rule-strong:#d6d0c5;
     --paper:      #ffffff;
@@ -79,6 +81,8 @@
       --ink-faint:  #8a857e;
       --accent:     #ef6b5b;
       --accent-dk:  #ff8a7c;
+      --btn:        #cb4234;
+      --btn-dk:     #b8382b;
       --rule:       #2c2a2e;
       --rule-strong:#3b383e;
       --paper:      #1b1a1e;
@@ -143,7 +147,7 @@
     display: grid; place-items: center;
     width: 30px; height: 30px;
     border-radius: 9px;
-    background: var(--accent);
+    background: var(--btn);
     color: #fff;
     font-size: 12.5px;
     letter-spacing: 0.02em;
@@ -229,6 +233,7 @@
     color: var(--ink-soft);
     line-height: 1.55;
     max-width: 540px;
+    text-wrap: balance;
   }
   .hero-badges {
     margin-top: 26px;
@@ -271,12 +276,12 @@
     transition: transform .12s ease, background .15s ease, border-color .15s ease, box-shadow .15s ease;
   }
   .btn-primary {
-    background: var(--accent);
+    background: var(--btn);
     color: #fff;
-    border-color: var(--accent);
+    border-color: var(--btn);
     box-shadow: 0 6px 18px rgba(192,57,43,0.28);
   }
-  .btn-primary:hover { background: var(--accent-dk); border-color: var(--accent-dk); color: #fff; transform: translateY(-1px); }
+  .btn-primary:hover { background: var(--btn-dk); border-color: var(--btn-dk); color: #fff; transform: translateY(-1px); }
   .btn-ghost { background: var(--paper); color: var(--ink); }
   .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
 
@@ -341,6 +346,10 @@
   }
   @media (max-width: 480px) {
     header.hero { padding: 36px 0 24px; }
+    .hero-badges { gap: 8px; }
+    .hero-badge { padding: 6px 10px; font-size: 12.5px; }
+    .hero-actions { margin-top: 26px; }
+    .hero-actions .github { display: none; }  /* also in the footer */
     .hero-wall { --h: 200px; --gap: 10px; }
     .hero-wall img { border-radius: 14px; }
   }
@@ -405,8 +414,9 @@
     box-shadow: var(--shadow-lg);
     border-color: var(--rule-strong);
   }
-  .card.moneta { --tint: #0b4f3c; }
-  .card.quickworm { --tint: #2c2470; }
+  .card.firingorder { --tint: #7d2f10; }
+  .card.brainplan { --tint: #4a2a9c; }
+  .card.sukistreet { --tint: #0f5257; }
   .card.feature {
     grid-column: 1 / -1;
     display: grid;
@@ -422,7 +432,7 @@
   .card.feature:hover { transform: none; box-shadow: none; }
   .card.feature h3 { font-size: clamp(28px, 3.2vw, 36px); letter-spacing: -0.03em; }
   .card.feature .desc { color: rgba(255,255,255,0.84); font-size: 18px; margin-top: 10px; }
-  .card.feature .card-links { margin-top: 16px; font-size: 14.5px; }
+  .card.feature .card-links { margin-top: 8px; font-size: 14.5px; }
   .card.feature .card-links a { color: #fff; }
   .card.feature .rating { background: rgba(255,255,255,0.16); color: #fff; }
   .card.feature .stack { padding-top: 24px; align-self: end; }
@@ -441,6 +451,7 @@
     .card.feature { display: flex; padding: 28px 24px 24px; }
     .card.feature > .shots { margin: 20px -24px 0; padding: 4px 24px 10px; max-width: calc(100% + 48px); scroll-padding: 0 24px; }
     .card.feature .shots img { height: 320px; }
+    .card.feature .stack { align-self: stretch; }
   }
   .card.all-apps {
     grid-column: span 2;
@@ -453,14 +464,20 @@
     color: var(--ink);
   }
   @media (max-width: 980px) { .card.all-apps { grid-column: auto; } }
-  .card.all-apps:hover { border-color: var(--accent); }
+  .card.all-apps:hover { transform: none; box-shadow: none; }
+  .proj-grid.folded .card.more { display: none; }
+  .proj-grid.folded .card.all-apps { grid-column: 1 / -1; min-height: 170px; }
+  .all-apps-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .show-more { font-family: inherit; cursor: pointer; }
+  .show-more[hidden] { display: none; }
   .all-apps-label { font-size: 21px; font-weight: 750; letter-spacing: -0.02em; }
   .all-apps-cta {
     display: inline-flex; align-items: center; gap: 6px;
     padding: 11px 20px; border-radius: 100px;
-    background: var(--accent); color: #fff;
+    background: var(--btn); color: #fff;
     font-size: 14.5px; font-weight: 600;
   }
+  .all-apps-cta:hover { color: #fff; }
   .all-apps-cta::after { content: "↗"; font-size: 12px; }
   .work-sub {
     grid-column: 1 / -1;
@@ -485,8 +502,8 @@
   .card-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
   .card h3 { font-size: 21px; font-weight: 750; letter-spacing: -0.02em; }
   .card .desc { color: var(--ink-soft); font-size: 15.5px; margin-top: 6px; line-height: 1.5; }
-  .card-links { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13.5px; font-weight: 600; }
-  .card-links a { display: inline-flex; align-items: center; gap: 5px; }
+  .card-links { margin-top: 4px; margin-bottom: -8px; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13.5px; font-weight: 600; }
+  .card-links a { display: inline-flex; align-items: center; gap: 5px; padding: 11px 12px 11px 0; }
   .card-links a::after { content: "↗"; font-size: 11px; transition: transform .15s ease; }
   .card-links a:hover::after { transform: translate(2px, -2px); }
   .stack { margin-top: auto; padding-top: 16px; display: flex; flex-wrap: wrap; gap: 2px 12px; }
@@ -790,19 +807,19 @@
     <div class="hero-actions">
       <a class="btn btn-primary" href="#work">View my apps</a>
       <a class="btn btn-ghost" href="Nathaniel-Brion-Sison-Resume.pdf" target="_blank" rel="noopener">Download resume</a>
-      <a class="btn btn-ghost" href="https://github.com/ngsison" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-ghost github" href="https://github.com/ngsison" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
   <div class="hero-wall">
     <div class="hero-wall-rows" aria-hidden="true">
       <div class="hero-wall-row"><div class="hero-wall-track"><div class="hero-wall-set">
-        <img alt="" src="assets/shots/shot-02.webp"><img alt="" src="assets/shots/quickworm-01.webp"><img alt="" src="assets/shots/drums-01.webp"><img alt="" src="assets/shots/flipbars-01.webp"><img alt="" src="assets/shots/speakfix-01.webp"><img alt="" src="assets/shots/hushmoon-01.webp"><img alt="" src="assets/shots/spinwheel-01.webp"><img alt="" src="assets/shots/bubblepop-01.webp"><img alt="" src="assets/shots/metronome-01.webp"><img alt="" src="assets/shots/firstwords-01.webp"><img alt="" src="assets/shots/diceroller-01.webp">
-        <img alt="" src="assets/shots/shot-04.webp"><img alt="" src="assets/shots/quickworm-03.webp"><img alt="" src="assets/shots/drums-03.webp"><img alt="" src="assets/shots/flipbars-03.webp"><img alt="" src="assets/shots/speakfix-03.webp"><img alt="" src="assets/shots/hushmoon-03.webp"><img alt="" src="assets/shots/spinwheel-03.webp"><img loading="lazy" alt="" src="assets/shots/bubblepop-03.webp"><img loading="lazy" alt="" src="assets/shots/metronome-03.webp"><img loading="lazy" alt="" src="assets/shots/firstwords-03.webp"><img loading="lazy" alt="" src="assets/shots/diceroller-03.webp">
+        <img alt="" src="assets/shots/sukistreet-01.webp"><img alt="" src="assets/shots/firingorder-01.webp"><img alt="" src="assets/shots/brainplan-05.webp"><img alt="" src="assets/shots/quickworm-01.webp"><img alt="" src="assets/shots/shot-02.webp"><img alt="" src="assets/shots/drums-01.webp"><img alt="" src="assets/shots/flipbars-01.webp"><img alt="" src="assets/shots/speakfix-01.webp"><img alt="" src="assets/shots/hushmoon-01.webp"><img alt="" src="assets/shots/leapshot-01.webp"><img alt="" src="assets/shots/spinwheel-01.webp"><img alt="" src="assets/shots/bubblepop-01.webp"><img alt="" src="assets/shots/metronome-01.webp"><img alt="" src="assets/shots/firstwords-01.webp"><img alt="" src="assets/shots/diceroller-01.webp">
+        <img alt="" src="assets/shots/firingorder-03.webp"><img alt="" src="assets/shots/brainplan-01.webp"><img alt="" src="assets/shots/shot-04.webp"><img alt="" src="assets/shots/quickworm-03.webp"><img alt="" src="assets/shots/drums-03.webp"><img alt="" src="assets/shots/flipbars-03.webp"><img alt="" src="assets/shots/speakfix-03.webp"><img alt="" src="assets/shots/hushmoon-03.webp"><img alt="" src="assets/shots/spinwheel-03.webp"><img loading="lazy" alt="" src="assets/shots/bubblepop-03.webp"><img loading="lazy" alt="" src="assets/shots/metronome-03.webp"><img loading="lazy" alt="" src="assets/shots/firstwords-03.webp"><img loading="lazy" alt="" src="assets/shots/diceroller-03.webp">
         <img loading="lazy" alt="" src="assets/shots/shot-06.webp"><img loading="lazy" alt="" src="assets/shots/quickworm-05.webp"><img loading="lazy" alt="" src="assets/shots/drums-05.webp"><img loading="lazy" alt="" src="assets/shots/hushmoon-05.webp"><img loading="lazy" alt="" src="assets/shots/spinwheel-05.webp"><img loading="lazy" alt="" src="assets/shots/bubblepop-05.webp"><img loading="lazy" alt="" src="assets/shots/firstwords-05.webp"><img loading="lazy" alt="" src="assets/shots/diceroller-05.webp">
       </div></div></div>
       <div class="hero-wall-row"><div class="hero-wall-track"><div class="hero-wall-set">
-        <img alt="" src="assets/shots/hushmoon-02.webp"><img alt="" src="assets/shots/spinwheel-02.webp"><img alt="" src="assets/shots/bubblepop-02.webp"><img alt="" src="assets/shots/metronome-02.webp"><img alt="" src="assets/shots/firstwords-02.webp"><img alt="" src="assets/shots/diceroller-02.webp"><img alt="" src="assets/shots/shot-01.webp"><img alt="" src="assets/shots/quickworm-02.webp"><img alt="" src="assets/shots/drums-02.webp"><img alt="" src="assets/shots/flipbars-02.webp"><img alt="" src="assets/shots/speakfix-02.webp">
-        <img alt="" src="assets/shots/hushmoon-04.webp"><img alt="" src="assets/shots/spinwheel-04.webp"><img alt="" src="assets/shots/bubblepop-04.webp"><img alt="" src="assets/shots/firstwords-04.webp"><img alt="" src="assets/shots/diceroller-04.webp"><img loading="lazy" alt="" src="assets/shots/shot-03.webp"><img loading="lazy" alt="" src="assets/shots/quickworm-04.webp"><img loading="lazy" alt="" src="assets/shots/drums-04.webp"><img loading="lazy" alt="" src="assets/shots/flipbars-04.webp"><img alt="" src="assets/shots/speakfix-04.webp">
+        <img alt="" src="assets/shots/firingorder-02.webp"><img alt="" src="assets/shots/brainplan-04.webp"><img alt="" src="assets/shots/hushmoon-02.webp"><img alt="" src="assets/shots/spinwheel-02.webp"><img alt="" src="assets/shots/photocleanup-01.webp"><img alt="" src="assets/shots/bubblepop-02.webp"><img alt="" src="assets/shots/metronome-02.webp"><img alt="" src="assets/shots/firstwords-02.webp"><img alt="" src="assets/shots/diceroller-02.webp"><img alt="" src="assets/shots/shot-01.webp"><img alt="" src="assets/shots/quickworm-02.webp"><img alt="" src="assets/shots/sukistreet-02.webp"><img alt="" src="assets/shots/drums-02.webp"><img alt="" src="assets/shots/flipbars-02.webp"><img alt="" src="assets/shots/speakfix-02.webp">
+        <img alt="" src="assets/shots/firingorder-05.webp"><img alt="" src="assets/shots/brainplan-06.webp"><img alt="" src="assets/shots/hushmoon-04.webp"><img alt="" src="assets/shots/spinwheel-04.webp"><img alt="" src="assets/shots/bubblepop-04.webp"><img alt="" src="assets/shots/firstwords-04.webp"><img alt="" src="assets/shots/diceroller-04.webp"><img loading="lazy" alt="" src="assets/shots/shot-03.webp"><img loading="lazy" alt="" src="assets/shots/quickworm-04.webp"><img loading="lazy" alt="" src="assets/shots/drums-04.webp"><img loading="lazy" alt="" src="assets/shots/flipbars-04.webp"><img alt="" src="assets/shots/speakfix-04.webp">
         <img loading="lazy" alt="" src="assets/shots/spinwheel-06.webp"><img loading="lazy" alt="" src="assets/shots/bubblepop-06.webp"><img loading="lazy" alt="" src="assets/shots/shot-05.webp">
       </div></div></div>
     </div>
@@ -816,32 +833,86 @@
     <div class="section-head">Selected Work</div>
     <div class="proj-grid">
 
-      <article class="card feature moneta">
-        <div class="card-top"><h3>Moneta</h3><span class="rating">★ 5.0 · App Store</span></div>
-        <p class="desc">Budget tracker that works offline and syncs across devices.</p>
+      <article class="card feature firingorder">
+        <div class="card-top"><h3>Firing Order</h3><span class="rating">★ 5.0 · Top earner</span></div>
+        <p class="desc">Engine simulator you can rev, drive and build, with sound made live on the phone.</p>
         <div class="card-links">
-          <a href="https://apps.apple.com/ph/app/moneta-budget-tracker/id6759993693" target="_blank" rel="noopener">App Store</a>
+          <a href="https://apps.apple.com/us/app/firing-order-engine-simulator/id6835458474" target="_blank" rel="noopener">App Store</a>
         </div>
         <div class="shots">
-          <img loading="lazy" alt="Moneta screenshot" src="assets/shots/shot-01.webp">
-          <img loading="lazy" alt="Moneta screenshot" src="assets/shots/shot-02.webp">
-          <img loading="lazy" alt="Moneta screenshot" src="assets/shots/shot-03.webp">
-          <img loading="lazy" alt="Moneta screenshot" src="assets/shots/shot-04.webp">
-          <img loading="lazy" alt="Moneta screenshot" src="assets/shots/shot-05.webp">
-          <img loading="lazy" alt="Moneta screenshot" src="assets/shots/shot-06.webp">
+          <img loading="lazy" alt="Firing Order screenshot" src="assets/shots/firingorder-01.webp">
+          <img loading="lazy" alt="Firing Order screenshot" src="assets/shots/firingorder-02.webp">
+          <img loading="lazy" alt="Firing Order screenshot" src="assets/shots/firingorder-03.webp">
+          <img loading="lazy" alt="Firing Order screenshot" src="assets/shots/firingorder-04.webp">
+          <img loading="lazy" alt="Firing Order screenshot" src="assets/shots/firingorder-05.webp">
+          <img loading="lazy" alt="Firing Order screenshot" src="assets/shots/firingorder-06.webp">
         </div>
         <div class="stack">
-          <span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">SwiftData</span>
-          <span class="tag">Clean Architecture</span><span class="tag">Factory</span><span class="tag">Firebase</span>
-          <span class="tag">WidgetKit</span><span class="tag">IAP</span><span class="tag">Offline Sync</span>
+          <span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">AVFoundation</span><span class="tag">Accelerate</span><span class="tag">SceneKit</span><span class="tag">Core Haptics</span><span class="tag">Factory</span><span class="tag">StoreKit</span>
         </div>
       </article>
 
-      <article class="card feature quickworm">
+      <article class="card feature brainplan">
+        <div class="card-top"><h3>Brain Plan</h3><span class="rating">New</span></div>
+        <p class="desc">A 5-minute memory test, turned into a 4-week plan of short games.</p>
+        <div class="card-links">
+          <a href="https://apps.apple.com/us/app/brain-plan-memory-training/id6847561557" target="_blank" rel="noopener">App Store</a>
+        </div>
+        <div class="shots">
+          <img loading="lazy" alt="Brain Plan screenshot" src="assets/shots/brainplan-04.webp">
+          <img loading="lazy" alt="Brain Plan screenshot" src="assets/shots/brainplan-05.webp">
+          <img loading="lazy" alt="Brain Plan screenshot" src="assets/shots/brainplan-06.webp">
+          <img loading="lazy" alt="Brain Plan screenshot" src="assets/shots/brainplan-01.webp">
+          <img loading="lazy" alt="Brain Plan screenshot" src="assets/shots/brainplan-02.webp">
+          <img loading="lazy" alt="Brain Plan screenshot" src="assets/shots/brainplan-03.webp">
+        </div>
+        <div class="stack">
+          <span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">Observation</span><span class="tag">AVFoundation</span><span class="tag">Factory</span><span class="tag">StoreKit</span>
+        </div>
+      </article>
+
+      <article class="card feature sukistreet">
+        <div class="card-top"><h3>Suki Street</h3></div>
+        <p class="desc">Cute shop game: run a grocery, know your regulars, visit friends.</p>
+        <div class="card-links">
+          <a href="https://apps.apple.com/us/app/suki-street-cashier-simulator/id6841146678" target="_blank" rel="noopener">App Store</a>
+        </div>
+        <div class="shots">
+          <img loading="lazy" alt="Suki Street screenshot" src="assets/shots/sukistreet-01.webp">
+          <img loading="lazy" alt="Suki Street screenshot" src="assets/shots/sukistreet-02.webp">
+          <img loading="lazy" alt="Suki Street screenshot" src="assets/shots/sukistreet-03.webp">
+          <img loading="lazy" alt="Suki Street screenshot" src="assets/shots/sukistreet-04.webp">
+          <img loading="lazy" alt="Suki Street screenshot" src="assets/shots/sukistreet-05.webp">
+          <img loading="lazy" alt="Suki Street screenshot" src="assets/shots/sukistreet-06.webp">
+        </div>
+        <div class="stack">
+          <span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Firebase</span><span class="tag">RevenueCat</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h3>Drum Kit</h3><span class="rating">★ 5.0 · 1,200+ downloads</span></div>
+        <p class="desc">Drum set and pads you can play anywhere, even offline.</p>
+        <div class="card-links">
+          <a href="https://apps.apple.com/us/app/drum-kit-drum-set-pads/id6821621626" target="_blank" rel="noopener">App Store</a>
+        </div>
+        <div class="shots">
+          <img loading="lazy" alt="Drum Kit screenshot" src="assets/shots/drums-01.webp">
+          <img loading="lazy" alt="Drum Kit screenshot" src="assets/shots/drums-02.webp">
+          <img loading="lazy" alt="Drum Kit screenshot" src="assets/shots/drums-03.webp">
+          <img loading="lazy" alt="Drum Kit screenshot" src="assets/shots/drums-04.webp">
+          <img loading="lazy" alt="Drum Kit screenshot" src="assets/shots/drums-05.webp">
+        </div>
+        <div class="stack">
+          <span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">AVFoundation</span><span class="tag">Accelerate</span><span class="tag">Combine</span><span class="tag">Factory</span><span class="tag">StoreKit</span>
+        </div>
+      </article>
+
+      <article class="card">
         <div class="card-top"><h3>Quickworm</h3></div>
         <p class="desc">AI book summaries of any title, quick or chapter by chapter.</p>
         <div class="card-links">
-          <a href="https://apps.apple.com/ph/app/quickworm-ai-book-summaries/id6446362167" target="_blank" rel="noopener">App Store</a>
+          <a href="https://apps.apple.com/us/app/quickworm-ai-book-summaries/id6446362167" target="_blank" rel="noopener">App Store</a>
         </div>
         <div class="shots">
           <img loading="lazy" alt="Quickworm screenshot" src="assets/shots/quickworm-01.webp">
@@ -858,28 +929,31 @@
       </article>
 
       <article class="card">
-        <div class="card-top"><h3>Drum Kit</h3></div>
-        <p class="desc">Drum set and pads you can play anywhere, even offline.</p>
+        <div class="card-top"><h3>Moneta</h3><span class="rating">★ 5.0 · App Store</span></div>
+        <p class="desc">Budget tracker that works offline and syncs across devices.</p>
         <div class="card-links">
-          <a href="https://apps.apple.com/ph/app/drum-kit-drum-set-pads/id6821621626" target="_blank" rel="noopener">App Store</a>
+          <a href="https://apps.apple.com/us/app/moneta-couples-budget-tracker/id6759993693" target="_blank" rel="noopener">App Store</a>
         </div>
         <div class="shots">
-          <img loading="lazy" alt="Drum Kit screenshot" src="assets/shots/drums-01.webp">
-          <img loading="lazy" alt="Drum Kit screenshot" src="assets/shots/drums-02.webp">
-          <img loading="lazy" alt="Drum Kit screenshot" src="assets/shots/drums-03.webp">
-          <img loading="lazy" alt="Drum Kit screenshot" src="assets/shots/drums-04.webp">
-          <img loading="lazy" alt="Drum Kit screenshot" src="assets/shots/drums-05.webp">
+          <img loading="lazy" alt="Moneta screenshot" src="assets/shots/shot-01.webp">
+          <img loading="lazy" alt="Moneta screenshot" src="assets/shots/shot-02.webp">
+          <img loading="lazy" alt="Moneta screenshot" src="assets/shots/shot-03.webp">
+          <img loading="lazy" alt="Moneta screenshot" src="assets/shots/shot-04.webp">
+          <img loading="lazy" alt="Moneta screenshot" src="assets/shots/shot-05.webp">
+          <img loading="lazy" alt="Moneta screenshot" src="assets/shots/shot-06.webp">
         </div>
         <div class="stack">
-          <span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">AVFoundation</span><span class="tag">Accelerate</span><span class="tag">Combine</span><span class="tag">Factory</span><span class="tag">StoreKit</span>
+          <span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">SwiftData</span>
+          <span class="tag">Clean Architecture</span><span class="tag">Factory</span><span class="tag">Firebase</span>
+          <span class="tag">WidgetKit</span><span class="tag">IAP</span><span class="tag">Offline Sync</span>
         </div>
       </article>
 
       <article class="card">
         <div class="card-top"><h3>SpeakFix</h3></div>
-        <p class="desc">A voice keyboard that turns rambling speech, ums and all, into clean text in any app.</p>
+        <p class="desc">Voice keyboard that turns messy speech into clean text in any app.</p>
         <div class="card-links">
-          <a href="https://apps.apple.com/ph/app/speakfix-voice-to-text/id6832710705" target="_blank" rel="noopener">App Store</a>
+          <a href="https://apps.apple.com/us/app/speakfix-dictation-keyboard/id6832710705" target="_blank" rel="noopener">App Store</a>
         </div>
         <div class="shots">
           <img loading="lazy" alt="SpeakFix screenshot" src="assets/shots/speakfix-01.webp">
@@ -894,10 +968,46 @@
       </article>
 
       <article class="card">
+        <div class="card-top"><h3>Leapshot</h3></div>
+        <p class="desc">Measures your vertical jump from a slow-motion video, on the phone.</p>
+        <div class="card-links">
+          <a href="https://apps.apple.com/us/app/leapshot-vertical-jump-test/id6836419722" target="_blank" rel="noopener">App Store</a>
+        </div>
+        <div class="shots">
+          <img loading="lazy" alt="Leapshot screenshot" src="assets/shots/leapshot-01.webp">
+          <img loading="lazy" alt="Leapshot screenshot" src="assets/shots/leapshot-02.webp">
+          <img loading="lazy" alt="Leapshot screenshot" src="assets/shots/leapshot-03.webp">
+          <img loading="lazy" alt="Leapshot screenshot" src="assets/shots/leapshot-04.webp">
+          <img loading="lazy" alt="Leapshot screenshot" src="assets/shots/leapshot-05.webp">
+          <img loading="lazy" alt="Leapshot screenshot" src="assets/shots/leapshot-06.webp">
+        </div>
+        <div class="stack">
+          <span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">AVFoundation</span><span class="tag">Vision</span><span class="tag">Swift Charts</span><span class="tag">Factory</span><span class="tag">StoreKit</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h3>Photo Cleanup</h3></div>
+        <p class="desc">Finds similar shots and big videos so you can free up space.</p>
+        <div class="card-links">
+          <a href="https://apps.apple.com/us/app/photo-cleanup-delete-photos/id6846279448" target="_blank" rel="noopener">App Store</a>
+        </div>
+        <div class="shots">
+          <img loading="lazy" alt="Photo Cleanup screenshot" src="assets/shots/photocleanup-01.webp">
+          <img loading="lazy" alt="Photo Cleanup screenshot" src="assets/shots/photocleanup-02.webp">
+          <img loading="lazy" alt="Photo Cleanup screenshot" src="assets/shots/photocleanup-03.webp">
+          <img loading="lazy" alt="Photo Cleanup screenshot" src="assets/shots/photocleanup-04.webp">
+        </div>
+        <div class="stack">
+          <span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">PhotoKit</span><span class="tag">Vision</span><span class="tag">Core ML</span><span class="tag">Accelerate</span><span class="tag">Factory</span><span class="tag">StoreKit</span>
+        </div>
+      </article>
+
+      <article class="card more">
         <div class="card-top"><h3>FlipBars</h3></div>
         <p class="desc">Freestyle rap practice with a beat and a word to land on every bar.</p>
         <div class="card-links">
-          <a href="https://apps.apple.com/ph/app/flipbars-freestyle-rap/id6832049367" target="_blank" rel="noopener">App Store</a>
+          <a href="https://apps.apple.com/us/app/flipbars-freestyle-rap/id6832049367" target="_blank" rel="noopener">App Store</a>
         </div>
         <div class="shots">
           <img loading="lazy" alt="FlipBars screenshot" src="assets/shots/flipbars-01.webp">
@@ -912,11 +1022,11 @@
         </div>
       </article>
 
-      <article class="card">
+      <article class="card more">
         <div class="card-top"><h3>Hushmoon</h3></div>
         <p class="desc">White noise and sleep sounds that help babies fall asleep.</p>
         <div class="card-links">
-          <a href="https://apps.apple.com/ph/app/hushmoon-baby-white-noise/id6820594746" target="_blank" rel="noopener">App Store</a>
+          <a href="https://apps.apple.com/us/app/hushmoon-baby-sleep-sounds/id6820594746" target="_blank" rel="noopener">App Store</a>
         </div>
         <div class="shots">
           <img loading="lazy" alt="Hushmoon screenshot" src="assets/shots/hushmoon-01.webp">
@@ -930,11 +1040,11 @@
         </div>
       </article>
 
-      <article class="card">
+      <article class="card more">
         <div class="card-top"><h3>Spin the Wheel</h3></div>
         <p class="desc">Random picker for raffles, names, and teams.</p>
         <div class="card-links">
-          <a href="https://apps.apple.com/ph/app/spin-the-wheel-raffle-picker/id6820044979" target="_blank" rel="noopener">App Store</a>
+          <a href="https://apps.apple.com/us/app/spin-the-wheel-raffle-tickets/id6820044979" target="_blank" rel="noopener">App Store</a>
         </div>
         <div class="shots">
           <img loading="lazy" alt="Spin the Wheel screenshot" src="assets/shots/spinwheel-01.webp">
@@ -949,11 +1059,11 @@
         </div>
       </article>
 
-      <article class="card">
+      <article class="card more">
         <div class="card-top"><h3>Bubble Pop</h3></div>
         <p class="desc">Calming bubble-popping game for stress relief.</p>
         <div class="card-links">
-          <a href="https://apps.apple.com/ph/app/bubble-pop-tap-relax/id6758484261" target="_blank" rel="noopener">App Store</a>
+          <a href="https://apps.apple.com/us/app/bubble-wrap-pop-relaxing-game/id6758484261" target="_blank" rel="noopener">App Store</a>
         </div>
         <div class="shots">
           <img loading="lazy" alt="Bubble Pop screenshot" src="assets/shots/bubblepop-01.webp">
@@ -969,11 +1079,11 @@
         </div>
       </article>
 
-      <article class="card">
-        <div class="card-top"><h3>Metronome</h3><span class="rating">★ 5.0 · App Store</span></div>
+      <article class="card more">
+        <div class="card-top"><h3>Metronome</h3></div>
         <p class="desc">Tempo and beat keeper for musicians.</p>
         <div class="card-links">
-          <a href="https://apps.apple.com/ph/app/metronome-tempo-rhythm/id6757783410" target="_blank" rel="noopener">App Store</a>
+          <a href="https://apps.apple.com/us/app/simple-metronome-tap-tempo/id6757783410" target="_blank" rel="noopener">App Store</a>
         </div>
         <div class="shots">
           <img loading="lazy" alt="Metronome screenshot" src="assets/shots/metronome-01.webp">
@@ -986,11 +1096,11 @@
         </div>
       </article>
 
-      <article class="card">
+      <article class="card more">
         <div class="card-top"><h3>First Words for Baby</h3></div>
         <p class="desc">Flashcard and ABC learning app for babies.</p>
         <div class="card-links">
-          <a href="https://apps.apple.com/ph/app/first-words-for-baby-cards/id6757969632" target="_blank" rel="noopener">App Store</a>
+          <a href="https://apps.apple.com/us/app/first-words-baby-flash-cards/id6757969632" target="_blank" rel="noopener">App Store</a>
         </div>
         <div class="shots">
           <img loading="lazy" alt="First Words for Baby screenshot" src="assets/shots/firstwords-01.webp">
@@ -1005,11 +1115,11 @@
         </div>
       </article>
 
-      <article class="card">
+      <article class="card more">
         <div class="card-top"><h3>Dice Roller</h3></div>
         <p class="desc">D&amp;D, tabletop, and RPG dice companion.</p>
         <div class="card-links">
-          <a href="https://apps.apple.com/ph/app/dice-roller-board-game-rng/id6757341540" target="_blank" rel="noopener">App Store</a>
+          <a href="https://apps.apple.com/us/app/dice-roller-d20-rpg-dice/id6757341540" target="_blank" rel="noopener">App Store</a>
         </div>
         <div class="shots">
           <img loading="lazy" alt="Dice Roller screenshot" src="assets/shots/diceroller-01.webp">
@@ -1024,10 +1134,13 @@
         </div>
       </article>
 
-      <a class="card all-apps" href="https://apps.apple.com/md/developer/nathaniel-brion-sison/id1571263497" target="_blank" rel="noopener">
-        <span class="all-apps-label">See every app I've published</span>
-        <span class="all-apps-cta">View all on the App Store</span>
-      </a>
+      <div class="card all-apps">
+        <span class="all-apps-label">19 apps live on the App Store</span>
+        <div class="all-apps-actions">
+          <button class="btn btn-ghost show-more" type="button" hidden>Show 7 more here</button>
+          <a class="all-apps-cta" href="https://apps.apple.com/us/developer/nathaniel-brion-sison/id1571263497" target="_blank" rel="noopener">View all on the App Store</a>
+        </div>
+      </div>
 
     </div>
   </div>
@@ -1046,7 +1159,7 @@
       <div class="stat"><div class="n">10</div><div class="l">years in software</div></div>
       <div class="stat"><div class="n">9</div><div class="l">years in mobile</div></div>
       <div class="stat"><div class="n">4+</div><div class="l">years with US companies</div></div>
-      <div class="stat"><div class="n">9</div><div class="l">self-published apps</div></div>
+      <div class="stat"><div class="n">19</div><div class="l">self-published apps</div></div>
     </div>
   </div>
 </section>
@@ -1076,7 +1189,7 @@
         </div>
         <ul class="xp-list">
           <li>Designed a team of AI agents that takes an app from idea to App Store: research, design, building, testing, and release prep.</li>
-          <li>Shipped nine apps to the App Store, including SpeakFix, Drum Kit, Hushmoon, and Spin the Wheel.</li>
+          <li>Shipped 16 iOS apps to the App Store, including Firing Order, Drum Kit, SpeakFix, and Brain Plan.</li>
         </ul>
       </div>
 
@@ -1430,6 +1543,20 @@
   window.addEventListener('pageshow', function() {
     document.querySelectorAll('.shots').forEach(function(s) { s.scrollLeft = 0; });
   });
+
+  // Selected Work: fold the last cards behind a button (without JS they all show)
+  (function () {
+    var grid = document.querySelector('.proj-grid');
+    var btn = grid.querySelector('.show-more');
+    grid.classList.add('folded');
+    btn.hidden = false;
+    btn.addEventListener('click', function () {
+      grid.classList.remove('folded');
+      btn.hidden = true;
+      var link = grid.querySelector('.card.more a');
+      if (link) link.focus({ preventScroll: true });
+    });
+  })();
 
   // Hero screenshot wall: duplicate each row for a seamless loop, unless motion is reduced
   (function () {
