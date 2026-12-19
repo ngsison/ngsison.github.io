@@ -504,6 +504,9 @@
   .card .desc { color: var(--ink-soft); font-size: 15.5px; margin-top: 6px; line-height: 1.5; }
   .card-links { margin-top: 4px; margin-bottom: -8px; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13.5px; font-weight: 600; }
   .card-links a { display: inline-flex; align-items: center; gap: 5px; padding: 11px 12px 11px 0; }
+  .card-links { align-items: center; }
+  .card-links .soon { font-weight: 500; color: var(--ink-faint); }
+  .card.feature .card-links .soon { color: rgba(255,255,255,0.72); }
   .card-links a::after { content: "↗"; font-size: 11px; transition: transform .15s ease; }
   .card-links a:hover::after { transform: translate(2px, -2px); }
   .stack { margin-top: auto; padding-top: 16px; display: flex; flex-wrap: wrap; gap: 2px 12px; }
@@ -524,6 +527,28 @@
     white-space: nowrap;
   }
 
+  /* ---------- Dinkmix ---------- */
+  .dinkmix {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center;
+    padding: 48px; border-radius: var(--radius); background: #1a3a36; color: #fff; overflow: hidden;
+  }
+  .dm-kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #f5cf45; }
+  .dm-lead { font-size: clamp(24px, 3vw, 32px); font-weight: 750; letter-spacing: -0.025em; line-height: 1.2; margin-top: 12px; text-wrap: balance; }
+  .dm-list { list-style: none; margin-top: 22px; display: grid; gap: 10px; font-size: 16.5px; line-height: 1.5; color: rgba(255,255,255,0.88); }
+  .dm-list li { padding-left: 20px; position: relative; }
+  .dm-list li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 8px; height: 8px; border-radius: 50%; background: #f5cf45; }
+  .dm-role { margin-top: 20px; font-size: 15px; color: rgba(255,255,255,0.74); }
+  .dm-cta { display: inline-flex; align-items: center; gap: 6px; margin-top: 24px; padding: 12px 22px; border-radius: 100px; background: #f5cf45; color: #17322e; font-size: 14.5px; font-weight: 700; }
+  .dm-cta:hover { color: #17322e; background: #ffdd5c; }
+  .dm-cta::after { content: "↗"; font-size: 12px; }
+  .dinkmix .stack { padding-top: 24px; }
+  .dinkmix .tag { color: rgba(255,255,255,0.72); }
+  .dm-board { display: block; width: 100%; max-width: 460px; height: auto; justify-self: end; border-radius: 18px; box-shadow: 0 18px 44px rgba(0,0,0,0.3); }
+  @media (max-width: 860px) {
+    .dinkmix { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 28px 24px; }
+    .dm-board { justify-self: center; }
+  }
+
   /* ---------- Reviews ---------- */
   .review-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
   @media (max-width: 860px) { .review-grid { grid-template-columns: 1fr; gap: 28px; } }
@@ -537,6 +562,11 @@
   .review .r-title { font-weight: 700; font-size: 17px; letter-spacing: -0.01em; margin-bottom: 8px; }
   .review .r-body { font-size: 15px; color: var(--ink-soft); line-height: 1.6; flex: 1; }
   .review .r-by { margin-top: 18px; font-size: 12.5px; color: var(--ink-faint); }
+  .review-grid.clients { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 860px) { .review-grid.clients { grid-template-columns: 1fr; } }
+  .clients .r-title { font-size: 19px; }
+  .clients .r-body { font-size: 16px; color: var(--ink); }
+  .review-sub { font-size: clamp(22px, 3vw, 26px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin: 56px 0 24px; }
   .review-foot { margin-top: 20px; font-size: 13px; color: var(--ink-faint); }
 
   /* ---------- App screenshots ---------- */
@@ -872,10 +902,11 @@
       </article>
 
       <article class="card feature sukistreet">
-        <div class="card-top"><h3>Suki Street</h3></div>
+        <div class="card-top"><h3>Suki Street</h3><span class="rating">New</span></div>
         <p class="desc">Cute shop game: run a grocery, know your regulars, visit friends.</p>
         <div class="card-links">
           <a href="https://apps.apple.com/us/app/suki-street-cashier-simulator/id6841146678" target="_blank" rel="noopener">App Store</a>
+          <span class="soon">Coming soon to Android</span>
         </div>
         <div class="shots">
           <img loading="lazy" alt="Suki Street screenshot" src="assets/shots/sukistreet-01.webp">
@@ -909,8 +940,29 @@
       </article>
 
       <article class="card">
-        <div class="card-top"><h3>Quickworm</h3></div>
-        <p class="desc">AI book summaries of any title, quick or chapter by chapter.</p>
+        <div class="card-top"><h3>Moneta</h3><span class="rating">★ 5.0 · App Store</span></div>
+        <p class="desc">Budget tracker that works offline and syncs across devices.</p>
+        <div class="card-links">
+          <a href="https://apps.apple.com/us/app/moneta-couples-budget-tracker/id6759993693" target="_blank" rel="noopener">App Store</a>
+        </div>
+        <div class="shots">
+          <img loading="lazy" alt="Moneta screenshot" src="assets/shots/shot-01.webp">
+          <img loading="lazy" alt="Moneta screenshot" src="assets/shots/shot-02.webp">
+          <img loading="lazy" alt="Moneta screenshot" src="assets/shots/shot-03.webp">
+          <img loading="lazy" alt="Moneta screenshot" src="assets/shots/shot-04.webp">
+          <img loading="lazy" alt="Moneta screenshot" src="assets/shots/shot-05.webp">
+          <img loading="lazy" alt="Moneta screenshot" src="assets/shots/shot-06.webp">
+        </div>
+        <div class="stack">
+          <span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">SwiftData</span>
+          <span class="tag">Clean Architecture</span><span class="tag">Factory</span><span class="tag">Firebase</span>
+          <span class="tag">WidgetKit</span><span class="tag">IAP</span><span class="tag">Offline Sync</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h3>Quickworm</h3><span class="rating">Since 2023</span></div>
+        <p class="desc">AI summaries of any book you name. I coded the first version by hand.</p>
         <div class="card-links">
           <a href="https://apps.apple.com/us/app/quickworm-ai-book-summaries/id6446362167" target="_blank" rel="noopener">App Store</a>
         </div>
@@ -929,23 +981,19 @@
       </article>
 
       <article class="card">
-        <div class="card-top"><h3>Moneta</h3><span class="rating">★ 5.0 · App Store</span></div>
-        <p class="desc">Budget tracker that works offline and syncs across devices.</p>
+        <div class="card-top"><h3>Photo Cleanup</h3><span class="rating">New</span></div>
+        <p class="desc">Finds similar shots and big videos so you can free up space.</p>
         <div class="card-links">
-          <a href="https://apps.apple.com/us/app/moneta-couples-budget-tracker/id6759993693" target="_blank" rel="noopener">App Store</a>
+          <a href="https://apps.apple.com/us/app/photo-cleanup-delete-photos/id6846279448" target="_blank" rel="noopener">App Store</a>
         </div>
         <div class="shots">
-          <img loading="lazy" alt="Moneta screenshot" src="assets/shots/shot-01.webp">
-          <img loading="lazy" alt="Moneta screenshot" src="assets/shots/shot-02.webp">
-          <img loading="lazy" alt="Moneta screenshot" src="assets/shots/shot-03.webp">
-          <img loading="lazy" alt="Moneta screenshot" src="assets/shots/shot-04.webp">
-          <img loading="lazy" alt="Moneta screenshot" src="assets/shots/shot-05.webp">
-          <img loading="lazy" alt="Moneta screenshot" src="assets/shots/shot-06.webp">
+          <img loading="lazy" alt="Photo Cleanup screenshot" src="assets/shots/photocleanup-01.webp">
+          <img loading="lazy" alt="Photo Cleanup screenshot" src="assets/shots/photocleanup-02.webp">
+          <img loading="lazy" alt="Photo Cleanup screenshot" src="assets/shots/photocleanup-03.webp">
+          <img loading="lazy" alt="Photo Cleanup screenshot" src="assets/shots/photocleanup-04.webp">
         </div>
         <div class="stack">
-          <span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">SwiftData</span>
-          <span class="tag">Clean Architecture</span><span class="tag">Factory</span><span class="tag">Firebase</span>
-          <span class="tag">WidgetKit</span><span class="tag">IAP</span><span class="tag">Offline Sync</span>
+          <span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">PhotoKit</span><span class="tag">Vision</span><span class="tag">Core ML</span><span class="tag">Accelerate</span><span class="tag">Factory</span><span class="tag">StoreKit</span>
         </div>
       </article>
 
@@ -983,23 +1031,6 @@
         </div>
         <div class="stack">
           <span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">AVFoundation</span><span class="tag">Vision</span><span class="tag">Swift Charts</span><span class="tag">Factory</span><span class="tag">StoreKit</span>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-top"><h3>Photo Cleanup</h3></div>
-        <p class="desc">Finds similar shots and big videos so you can free up space.</p>
-        <div class="card-links">
-          <a href="https://apps.apple.com/us/app/photo-cleanup-delete-photos/id6846279448" target="_blank" rel="noopener">App Store</a>
-        </div>
-        <div class="shots">
-          <img loading="lazy" alt="Photo Cleanup screenshot" src="assets/shots/photocleanup-01.webp">
-          <img loading="lazy" alt="Photo Cleanup screenshot" src="assets/shots/photocleanup-02.webp">
-          <img loading="lazy" alt="Photo Cleanup screenshot" src="assets/shots/photocleanup-03.webp">
-          <img loading="lazy" alt="Photo Cleanup screenshot" src="assets/shots/photocleanup-04.webp">
-        </div>
-        <div class="stack">
-          <span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">PhotoKit</span><span class="tag">Vision</span><span class="tag">Core ML</span><span class="tag">Accelerate</span><span class="tag">Factory</span><span class="tag">StoreKit</span>
         </div>
       </article>
 
@@ -1146,6 +1177,28 @@
   </div>
 </section>
 
+<!-- DINKMIX -->
+<section class="block" id="dinkmix">
+  <div class="wrap">
+    <div class="section-head">Dinkmix</div>
+    <div class="dinkmix">
+      <div class="dm-text">
+        <div class="dm-kicker">Web app · Free</div>
+        <p class="dm-lead">Runs pickleball open play, so nobody has to ask who’s next.</p>
+        <ul class="dm-list">
+          <li>Players scan in from their own phone. No install, no <span style="white-space:nowrap">sign-up</span>.</li>
+          <li>It picks every game: new partners and a fair share of play.</li>
+          <li>The queue updates live on every phone and the venue TV.</li>
+        </ul>
+        <p class="dm-role">I defined the product and directed the AI agents that built and tested it.</p>
+        <a class="dm-cta" href="https://dinkmix.app" target="_blank" rel="noopener">Open dinkmix.app</a>
+        <div class="stack"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Vite</span><span class="tag">Tailwind CSS</span><span class="tag">Supabase</span><span class="tag">Playwright</span></div>
+      </div>
+      <img class="dm-board" loading="lazy" alt="Dinkmix live board: two courts in play and the queue of next games" src="assets/dinkmix-board.webp">
+    </div>
+  </div>
+</section>
+
 <!-- ABOUT -->
 <section class="block" id="about">
   <div class="wrap">
@@ -1172,36 +1225,12 @@
 
       <div class="xp-item">
         <div class="xp-head">
-          <div><span class="xp-role">Kaha</span> · <span class="xp-co">Point-of-sale app for small Filipino stores</span></div>
-          <div class="xp-dates">2026</div>
-        </div>
-        <ul class="xp-list">
-          <li>Defined the product: checkout, inventory, receipts, and reports for sari-sari stores and small shops.</li>
-          <li>Set the technical direction: Clean Architecture carried over from iOS, and an offline-first design so stores keep selling without internet.</li>
-          <li>Designed a team of AI agents that plans, builds, and tests each feature, then hands it to QA.</li>
-        </ul>
-      </div>
-
-      <div class="xp-item">
-        <div class="xp-head">
           <div><span class="xp-role">App Factory</span> · <span class="xp-co">AI agents that build iOS apps</span></div>
           <div class="xp-dates">2026</div>
         </div>
         <ul class="xp-list">
-          <li>Designed a team of AI agents that takes an app from idea to App Store: research, design, building, testing, and release prep.</li>
-          <li>Shipped 16 iOS apps to the App Store, including Firing Order, Drum Kit, SpeakFix, and Brain Plan.</li>
-        </ul>
-      </div>
-
-      <div class="xp-item">
-        <div class="xp-head">
-          <div><span class="xp-role">Dinkmix</span> · <span class="xp-co">Web app that runs pickleball open play</span></div>
-          <div class="xp-dates">2026</div>
-        </div>
-        <ul class="xp-list">
-          <li>Defined the product: a free web app that rotates players fairly, shows the queue on every phone and the venue TV, and needs no sign-up.</li>
-          <li>Directed AI agents that built and tested it, then launched it at <a href="https://dinkmix.app" target="_blank" rel="noopener">dinkmix.app</a>.</li>
-          <li>Produced its promo videos with motion graphics made with Claude, cut for social feeds and stories.</li>
+          <li>Designed a team of AI agents that takes an app from idea to App Store: research, design, code, tests, and release.</li>
+          <li>19 apps live on the App Store, built or reworked with AI agents, including Firing Order, Brain Plan, and Suki Street.</li>
         </ul>
       </div>
 
@@ -1223,7 +1252,27 @@
 <!-- REVIEWS -->
 <section class="block" id="reviews">
   <div class="wrap">
-    <div class="section-head">What users say</div>
+    <div class="section-head">What clients say</div>
+    <div class="review-grid clients">
+
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <div class="r-title">App Store review audit for an iOS AI app</div>
+        <p class="r-body">"Nate is a true App Store review expert. He audited our iOS AI app end to end, including App Store Connect, the build, the website and the privacy policy, and gave us a clear, ranked list with the exact fix for every item. His advice was honest, practical and fast, and he worked directly with our developer to check fixes before we resubmitted. Clear communication, great attention to detail and very easy to work with. Highly recommend, and I will hire him again for my next app."</p>
+        <div class="r-by">— Client on Upwork · December 2026</div>
+      </div>
+
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <div class="r-title">AppsFlyer, GA4 and Google Ads tracking setup</div>
+        <p class="r-body">"Nathaniel was wonderful to work with. […] Always there for me, always ready to help out, and never left me hanging with anything. True expert and very pleasant to work with. Definitely my go-to tracking guy from now on. Thank you Nathaniel!"</p>
+        <div class="r-by">— Client on Upwork · December 2026</div>
+      </div>
+
+    </div>
+    <p class="review-foot">100% Job Success and Top Rated on <a href="https://www.upwork.com/freelancers/~01716d0c8e39ab39a5" target="_blank" rel="noopener">Upwork</a>.</p>
+
+    <h3 class="review-sub">What app users say</h3>
     <div class="review-grid">
 
       <div class="review">
